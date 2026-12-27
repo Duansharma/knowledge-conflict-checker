@@ -1,0 +1,107 @@
+[
+  {
+    "label": "outdated",
+    "a": "underwriting-guide-2024#deep-fryers",
+    "b": "restaurant-appetite-2026#frying-equipment"
+  },
+  {
+    "label": "outdated",
+    "a": "underwriting-guide-2024#alcohol-sales",
+    "b": "restaurant-appetite-2026#alcohol-share-of-receipts"
+  },
+  {
+    "label": "outdated",
+    "a": "client-service-standards#returning-calls",
+    "b": "service-playbook-2023#call-backs"
+  },
+  {
+    "label": "outdated",
+    "a": "certificate-procedure#additional-insured-requests",
+    "b": "service-playbook-2023#adding-insured-parties"
+  },
+  {
+    "label": "outdated",
+    "a": "commercial-auto-guide#driver-age",
+    "b": "fleet-checklist#minimum-driver-age"
+  },
+  {
+    "label": "outdated",
+    "a": "property-valuation#appraisals",
+    "b": "property-manual-2022#building-appraisals"
+  },
+  {
+    "label": "outdated",
+    "a": "workers-comp-guide#remote-employees",
+    "b": "workers-comp-faq#staff-working-from-home"
+  },
+  {
+    "label": "outdated",
+    "a": "records-policy#client-files",
+    "b": "records-guide-2021#file-retention"
+  },
+  {
+    "label": "conflict",
+    "a": "claims-handbook#reporting-a-new-claim",
+    "b": "claims-quick-card#first-notice-of-loss"
+  },
+  {
+    "label": "conflict",
+    "a": "claims-handbook#water-damage",
+    "b": "water-loss-faq#damaged-items"
+  },
+  {
+    "label": "conflict",
+    "a": "renewal-process#starting-a-renewal",
+    "b": "account-manager-onboarding#when-renewals-begin"
+  },
+  {
+    "label": "conflict",
+    "a": "cyber-guide#multifactor-authentication",
+    "b": "cyber-sales-sheet#clients-without-multifactor-authentication"
+  },
+  {
+    "label": "conflict",
+    "a": "coastal-wind#named-storms",
+    "b": "storm-protocol#binding-pause"
+  },
+  {
+    "label": "agree",
+    "a": "certificate-procedure#turnaround-time",
+    "b": "client-service-standards#certificate-requests"
+  },
+  {
+    "label": "agree",
+    "a": "renewal-process#remarketing",
+    "b": "renewal-email-notes#when-we-shop-the-account"
+  },
+  {
+    "label": "agree",
+    "a": "commercial-auto-guide#motor-vehicle-records",
+    "b": "trucking-notes#driving-records"
+  },
+  {
+    "label": "agree",
+    "a": "cyber-guide#backups",
+    "b": "cyber-application-tips#backup-questions"
+  },
+  {
+    "label": "agree",
+    "a": "restaurant-appetite-2026#seasonal-closures",
+    "b": "property-valuation#vacant-buildings"
+  },
+  {
+    "label": "agree",
+    "a": "property-manual-2022#roof-age",
+    "b": "coastal-wind#older-roofs"
+  },
+  {
+    "label": "agree",
+    "a": "billing-guide#premium-financing",
+    "b": "finance-options-sheet#who-can-finance"
+  },
+  {
+    "label": "agree",
+    "a": "construction-guide#subcontractor-certificates",
+    "b": "contractor-checklist#subcontractor-paperwork"
+  }
+]
