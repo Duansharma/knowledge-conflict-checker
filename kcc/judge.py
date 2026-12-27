@@ -83,7 +83,7 @@ class RuleJudge:
         if overlap < 0.35:
             return "unrelated", f"Low word overlap ({overlap:.0%})"
         if nums_a and nums_b and nums_a.isdisjoint(nums_b):
-            return "contradict", f"Different numbers: {sorted(nums_a)} and {sorted(nums_b)}"
+            return "contradict", f"Different numbers: {', '.join(sorted(nums_a))} and {', '.join(sorted(nums_b))}"
         if not (nums_a and nums_b) and neg_a != neg_b:
             return "contradict", "Only one section contains a negation"
         return "agree", f"Shared wording ({overlap:.0%}) with no difference found"
