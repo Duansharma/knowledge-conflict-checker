@@ -10,11 +10,14 @@ AI agents answer from a company's own documents, and those documents often disag
 2. **Match.** Embed every section and pair it with its three closest sections from other documents.
 3. **Judge.** Decide whether each pair agrees, contradicts or is unrelated.
 4. **Label.** A contradiction is `outdated` if the documents were updated more than 180 days apart, otherwise `conflict`. This is a date rule, not a model decision.
-5. **Score.** Compare the findings with the planted answers.
+5. **Review.** The document owner sees both versions side by side and picks the one to keep. Rejected versions are hidden from the agent.
+6. **Measure.** Score the findings against the planted answers, then score a basic Q&A agent before and after the cleanup.
 
 ## Sample data
 
 30 documents (79 sections) for a fictional insurance broker, with 13 planted contradictions: 8 outdated and 5 conflicts. Another 8 pairs state the same rule in different words, to catch tools that flag any difference in wording. The answers are in `data/ground_truth.json`.
+
+`data/questions.json` has 50 employee style questions with expected answers: 26 on the contradictions, 8 on rules that two documents agree on, and 16 ordinary ones.
 
 ## Run it
 
@@ -28,6 +31,16 @@ python -m pytest
 
 Results go to `output/`: `report.md` to read, `findings.json` and `metrics.json` for code.
 
+Review the conflicts in a browser at http://127.0.0.1:8000, ask a question, or measure the effect of the cleanup:
+
+```
+python -m kcc.review --reviewer "Your Name"
+python -m kcc.answer "How long do we keep client files?"
+python -m kcc.compare
+```
+
+`kcc.compare` simulates the owner by default. Add `--decisions output/decisions.json` to use your own choices from the review page.
+
 The default judge is a free rule based baseline. To use an LLM instead, set `ANTHROPIC_API_KEY` and run:
 
 ```
@@ -38,6 +51,8 @@ This makes one API call per pair, 166 on the sample data. Set `KCC_MODEL` to cha
 
 ## Results
 
+### Finding conflicts
+
 | Embeddings | Judge | Planted pairs matched | Precision | Recall | F1 |
 |---|---|---|---|---|---|
 | spaCy vectors | Rules | 100% | 77% | 77% | 77% |
@@ -46,12 +61,32 @@ This makes one API call per pair, 166 on the sample data. Set `KCC_MODEL` to cha
 
 Matching finds every planted pair, so all remaining errors come from the judge. The rules miss contradictions such as "eligible if serviced within 12 months" against "we no longer place", because they compare numbers and negation, not meaning.
 
+### Agent accuracy before and after
+
+| Search | Stage | Correct | Contradicted | Off topic | Accuracy |
+|---|---|---|---|---|---|
+| spaCy vectors | Before | 15 | 8 | 27 | 30% |
+| spaCy vectors | After | 18 | 1 | 31 | 36% |
+| TF-IDF | Before | 17 | 7 | 26 | 34% |
+| TF-IDF | After | 22 | 0 | 28 | 44% |
+
+"Contradicted" means the agent used the version that disagrees with the right one. "Off topic" means it picked a section about something else.
+
+The cleanup removed almost all contradicted answers: 8 to 1 with spaCy vectors, 7 to 0 with TF-IDF. Overall accuracy rose less, by 6 and 10 points, because some of those questions then landed on an off topic section. Most of the remaining errors come from the basic search, which this project does not try to fix.
+
+The "after" rows only use the 10 real conflicts the rule based judge found. A simulated owner kept the newer version of each, and kept both versions for the 3 false alarms.
+
 ## Limits
 
 - The sample is small and synthetic. TF-IDF does as well as embeddings here, which may not hold on real documents.
 - Precision and recall count whether a contradiction was found. The outdated or conflict label follows from dates, so it is not scored separately.
+- The newer version is assumed to be the correct one, both in the test answers and by the simulated owner. Real owners may disagree.
+- The agent returns the closest section and does not write an answer, so accuracy means it found the right section.
+- With 50 questions, one question is worth 2 points. Small differences should not be read as meaningful.
 - Only markdown files with a metadata block are supported.
 
 ## Next
 
-A review page where the document owner picks the correct version, and a before and after test of agent accuracy.
+- Run the LLM judge and add its scores.
+- Try a stronger search model (`--embed minilm`) to cut off topic answers.
+- Test on real documents with real owners.
