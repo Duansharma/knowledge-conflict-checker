@@ -1,0 +1,410 @@
+[
+  {
+    "question": "Can I place a burger joint that has a fryer if it has fire suppression?",
+    "answer": "No. We no longer place restaurants that use deep fryers.",
+    "sections": [
+      "restaurant-appetite-2026#frying-equipment"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "My client runs a fish and chip shop. Do we write those?",
+    "answer": "No, not if they use deep fryers.",
+    "sections": [
+      "restaurant-appetite-2026#frying-equipment"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "A bistro makes 35 percent of its money from wine and beer. Is that okay?",
+    "answer": "No. The limit is 25 percent of receipts.",
+    "sections": [
+      "restaurant-appetite-2026#alcohol-share-of-receipts"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "What is the most a restaurant can earn from drinks before we turn it down?",
+    "answer": "25 percent of total receipts.",
+    "sections": [
+      "restaurant-appetite-2026#alcohol-share-of-receipts"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "How quickly do I have to call back a client who left me a message?",
+    "answer": "Within four business hours.",
+    "sections": [
+      "client-service-standards#returning-calls"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "A customer left a voicemail this morning. Can it wait until tomorrow?",
+    "answer": "No. Return it within four business hours.",
+    "sections": [
+      "client-service-standards#returning-calls"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "A client phoned to put their landlord on the policy as an additional insured. Can I just do it?",
+    "answer": "No. A signed written contract must be on file first.",
+    "sections": [
+      "certificate-procedure#additional-insured-requests"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "What paperwork do I need before naming someone else as an insured?",
+    "answer": "A signed written contract.",
+    "sections": [
+      "certificate-procedure#additional-insured-requests"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "Is a 22 year old allowed to drive for a business we insure?",
+    "answer": "Yes. Drivers must be at least 21.",
+    "sections": [
+      "commercial-auto-guide#driver-age"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "How old does someone have to be to go on the driver list?",
+    "answer": "21.",
+    "sections": [
+      "commercial-auto-guide#driver-age"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "Do we need an outside valuation on a $3 million building?",
+    "answer": "No. It is needed above $5 million.",
+    "sections": [
+      "property-valuation#appraisals"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "At what building value does an appraisal become mandatory?",
+    "answer": "Above $5 million.",
+    "sections": [
+      "property-valuation#appraisals"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "An employee works from her house in Ohio but the company is based in Texas. Which state do I use for workers comp?",
+    "answer": "Ohio, where she lives and works.",
+    "sections": [
+      "workers-comp-guide#remote-employees"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "Which state applies to people who telecommute?",
+    "answer": "The state where they live and work.",
+    "sections": [
+      "workers-comp-guide#remote-employees"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "A client left us six years ago. Can I destroy their paperwork?",
+    "answer": "No. Keep it for seven years after the last policy ends.",
+    "sections": [
+      "records-policy#client-files"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "How many years do we hold on to old customer files?",
+    "answer": "Seven years after the last policy ends.",
+    "sections": [
+      "records-policy#client-files"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "A client just told me about a fire. How long do I have to tell the insurer?",
+    "answer": "Three business days.",
+    "sections": [
+      "claims-quick-card#first-notice-of-loss"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "What is the deadline for passing a new claim to the carrier?",
+    "answer": "Three business days.",
+    "sections": [
+      "claims-quick-card#first-notice-of-loss"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "A pipe burst and the carpet is ruined. Can the client bin it today?",
+    "answer": "No. Keep damaged items until the adjuster has visited.",
+    "sections": [
+      "claims-handbook#water-damage"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "Does a client have to hang on to soaked furniture after taking pictures?",
+    "answer": "Yes, until the adjuster has visited.",
+    "sections": [
+      "claims-handbook#water-damage"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "How far ahead should I begin working on a renewal?",
+    "answer": "120 days before the policy expires.",
+    "sections": [
+      "renewal-process#starting-a-renewal"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "A policy ends in 100 days. Should I have started on it already?",
+    "answer": "Yes. Start 120 days before it expires.",
+    "sections": [
+      "renewal-process#starting-a-renewal"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "The client has no MFA on email. Can I still send in the cyber application?",
+    "answer": "No. Do not submit a client that lacks it.",
+    "sections": [
+      "cyber-guide#multifactor-authentication"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "Is two step login a must for cyber cover?",
+    "answer": "Yes, on email, remote access and admin accounts.",
+    "sections": [
+      "cyber-guide#multifactor-authentication"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "A hurricane is 60 hours from land. Can I still bind a home on the coast?",
+    "answer": "Yes. Binding stops within 48 hours of landfall.",
+    "sections": [
+      "coastal-wind#named-storms"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "When do we have to stop writing property business because of a tropical storm?",
+    "answer": "Once a named storm is within 48 hours of landfall.",
+    "sections": [
+      "coastal-wind#named-storms"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "A contractor needs proof of insurance. When will they get it?",
+    "answer": "Within one business day.",
+    "sections": [
+      "certificate-procedure#turnaround-time",
+      "client-service-standards#certificate-requests"
+    ],
+    "kind": "agreement"
+  },
+  {
+    "question": "The price went up 20 percent at renewal. Should I get other quotes?",
+    "answer": "Yes. Do so when the rise is more than 15 percent.",
+    "sections": [
+      "renewal-process#remarketing",
+      "renewal-email-notes#when-we-shop-the-account"
+    ],
+    "kind": "agreement"
+  },
+  {
+    "question": "How often do we run driving history checks?",
+    "answer": "At binding and once a year after that.",
+    "sections": [
+      "commercial-auto-guide#motor-vehicle-records",
+      "trucking-notes#driving-records"
+    ],
+    "kind": "agreement"
+  },
+  {
+    "question": "How often should a client practice recovering its data?",
+    "answer": "Every quarter.",
+    "sections": [
+      "cyber-guide#backups",
+      "cyber-application-tips#backup-questions"
+    ],
+    "kind": "agreement"
+  },
+  {
+    "question": "A beach cafe closes from November to February. Does it need anything extra on the building?",
+    "answer": "Yes, a vacancy endorsement.",
+    "sections": [
+      "restaurant-appetite-2026#seasonal-closures",
+      "property-valuation#vacant-buildings"
+    ],
+    "kind": "agreement"
+  },
+  {
+    "question": "The roof was put on 25 years ago. What do I need?",
+    "answer": "An inspection report before quoting.",
+    "sections": [
+      "property-manual-2022#roof-age",
+      "coastal-wind#older-roofs"
+    ],
+    "kind": "agreement"
+  },
+  {
+    "question": "Can a client with a $12,000 premium borrow to pay for it?",
+    "answer": "Yes. Financing is offered from $10,000.",
+    "sections": [
+      "billing-guide#premium-financing",
+      "finance-options-sheet#who-can-finance"
+    ],
+    "kind": "agreement"
+  },
+  {
+    "question": "Can the electrician a builder hired start before sending in proof of cover?",
+    "answer": "No. The certificate is needed before work starts.",
+    "sections": [
+      "construction-guide#subcontractor-certificates",
+      "contractor-checklist#subcontractor-paperwork"
+    ],
+    "kind": "agreement"
+  },
+  {
+    "question": "What should I do with a pizza place that has a wood burning oven?",
+    "answer": "Send it to a senior underwriter with photos of the hood and duct.",
+    "sections": [
+      "underwriting-guide-2024#solid-fuel-cooking"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "Who can a client call about a claim on a Saturday night?",
+    "answer": "The on call number printed on their policy folder.",
+    "sections": [
+      "claims-quick-card#after-hours-losses"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "How soon do I need to write up a call about a claim?",
+    "answer": "The same day.",
+    "sections": [
+      "claims-handbook#claim-file-notes"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "An unhappy client wants to escalate. Who handles that?",
+    "answer": "The branch manager, who replies in writing within two days.",
+    "sections": [
+      "client-service-standards#complaints"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "Does a company with 12 vans have to fit tracking devices?",
+    "answer": "Yes. Telematics are required for 10 or more vehicles.",
+    "sections": [
+      "commercial-auto-guide#telematics"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "A truck driver goes 700 miles out. Can I handle that myself?",
+    "answer": "No. Refer anything over 500 miles from the home terminal.",
+    "sections": [
+      "trucking-notes#long-haul-radius"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "A supplier emailed new bank account details. What should the client do before paying?",
+    "answer": "Call back to verify the change.",
+    "sections": [
+      "cyber-guide#wire-transfer-controls"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "Does a cyber policy pay for lawyers?",
+    "answer": "Yes, legal costs are included.",
+    "sections": [
+      "cyber-sales-sheet#what-the-policy-covers"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "What coinsurance percentage should I use by default?",
+    "answer": "90 percent.",
+    "sections": [
+      "property-valuation#coinsurance"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "Where do I send a house that is one mile from the ocean?",
+    "answer": "The specialty wind market.",
+    "sections": [
+      "coastal-wind#distance-to-shore"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "The client's mod is 1.4. Can I go ahead on my own?",
+    "answer": "No. Refer accounts above 1.25.",
+    "sections": [
+      "workers-comp-guide#experience-modification"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "How long after the policy ends do we have to get wages information to the auditor?",
+    "answer": "60 days.",
+    "sections": [
+      "workers-comp-guide#payroll-audits"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "How many carriers have to say no before I go to the non admitted market?",
+    "answer": "Three.",
+    "sections": [
+      "surplus-lines#declinations"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "A builder does five story apartment blocks. Do I need a referral?",
+    "answer": "Yes. Refer contractors that work above three stories.",
+    "sections": [
+      "construction-guide#building-height"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "I just joined. How do I get a password for the agency system?",
+    "answer": "Raise a ticket with the help desk.",
+    "sections": [
+      "account-manager-onboarding#systems-access"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "Can clients split the premium into monthly payments?",
+    "answer": "Yes, most carriers offer monthly or quarterly installments.",
+    "sections": [
+      "finance-options-sheet#installments"
+    ],
+    "kind": "ordinary"
+  }
+]
