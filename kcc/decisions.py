@@ -32,3 +32,17 @@ def record_decision(path: str | Path, a: str, b: str, keep: str, reviewer: str) 
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(decisions, indent=2), "utf-8")
     return decision
+
+
+def usable_sections(sections: list, decisions: dict[str, dict]) -> list:
+    """Return the sections an agent may answer from, without the rejected versions.
+
+    If the version that was kept no longer exists, the other one stays, so a
+    deleted document never leaves a topic with no answer at all.
+    """
+    present = {s.id for s in sections}
+    rejected = set()
+    for d in decisions.values():
+        if d["keep"] != KEEP_BOTH and d["keep"] in present:
+            rejected.add(d["b"] if d["keep"] == d["a"] else d["a"])
+    return [s for s in sections if s.id not in rejected]
