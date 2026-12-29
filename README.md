@@ -4,6 +4,8 @@ Finds conflicting and outdated company documents so AI agents give accurate answ
 
 AI agents answer from a company's own documents, and those documents often disagree. One guide says restaurants with deep fryers are eligible, a newer one says they are not, and the agent repeats whichever it finds first. This tool finds those pairs and shows them side by side with their owners and dates.
 
+![The review page, showing two flagged pairs and the choices made](docs/review.png)
+
 ## How it works
 
 1. **Ingest.** Split each markdown document into sections, keeping its source, owner and last updated date.
