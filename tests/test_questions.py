@@ -35,7 +35,7 @@ def test_sections_fit_the_planted_pairs():
 def test_holdout_questions_are_new_and_valid():
     holdout = json.load(open("data/questions_holdout.json"))
     questions = {q["question"] for q in holdout}
-    assert len(questions) == len(holdout) == 13
+    assert len(questions) == len(holdout) == 42
     assert not questions & {q["question"] for q in QUESTIONS}
     assert {s for q in holdout for s in q["sections"]} <= SECTIONS.keys()
     rejected = {min((t["a"], t["b"]), key=lambda s: SECTIONS[s].updated)

@@ -102,5 +102,245 @@
       "coastal-wind#named-storms"
     ],
     "kind": "contradiction"
+  },
+  {
+    "question": "What is the turnaround on a certificate of insurance?",
+    "answer": "One business day.",
+    "sections": [
+      "certificate-procedure#turnaround-time",
+      "client-service-standards#certificate-requests"
+    ],
+    "kind": "agreement"
+  },
+  {
+    "question": "How big does a rate increase have to be before we remarket?",
+    "answer": "More than 15 percent.",
+    "sections": [
+      "renewal-process#remarketing",
+      "renewal-email-notes#when-we-shop-the-account"
+    ],
+    "kind": "agreement"
+  },
+  {
+    "question": "Do we check driving records every year?",
+    "answer": "Yes, at binding and then annually.",
+    "sections": [
+      "commercial-auto-guide#motor-vehicle-records",
+      "trucking-notes#driving-records"
+    ],
+    "kind": "agreement"
+  },
+  {
+    "question": "Can backups be kept online only?",
+    "answer": "No. They must be stored offline.",
+    "sections": [
+      "cyber-guide#backups",
+      "cyber-application-tips#backup-questions"
+    ],
+    "kind": "agreement"
+  },
+  {
+    "question": "How long can a building sit empty before it counts as vacant?",
+    "answer": "60 days.",
+    "sections": [
+      "restaurant-appetite-2026#seasonal-closures",
+      "property-valuation#vacant-buildings"
+    ],
+    "kind": "agreement"
+  },
+  {
+    "question": "Does a 22 year old roof need an inspection?",
+    "answer": "Yes, any roof over 20 years old.",
+    "sections": [
+      "property-manual-2022#roof-age",
+      "coastal-wind#older-roofs"
+    ],
+    "kind": "agreement"
+  },
+  {
+    "question": "What is the smallest premium we can finance?",
+    "answer": "$10,000 a year.",
+    "sections": [
+      "billing-guide#premium-financing",
+      "finance-options-sheet#who-can-finance"
+    ],
+    "kind": "agreement"
+  },
+  {
+    "question": "Do subcontractors need to show insurance before they start?",
+    "answer": "Yes.",
+    "sections": [
+      "construction-guide#subcontractor-certificates",
+      "contractor-checklist#subcontractor-paperwork"
+    ],
+    "kind": "agreement"
+  },
+  {
+    "question": "The certificate has the wrong holder on it. How do I fix that?",
+    "answer": "Update the holder in the agency system, then reissue.",
+    "sections": [
+      "certificate-procedure#changing-the-certificate-holder"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "How often should I sit down with a client to go over their account?",
+    "answer": "Once a year.",
+    "sections": [
+      "service-playbook-2023#annual-review-meetings"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "Is a verbal yes enough to bind a renewal?",
+    "answer": "No. The client must confirm by email.",
+    "sections": [
+      "renewal-process#client-sign-off"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "What will I be doing in my first few days here?",
+    "answer": "Shadowing a senior account manager and joining two client meetings.",
+    "sections": [
+      "account-manager-onboarding#first-week"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "What style should renewal emails be written in?",
+    "answer": "Plain language that explains why the price moved.",
+    "sections": [
+      "renewal-email-notes#tone"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "What details do I need for each car on a fleet policy?",
+    "answer": "Identification number, garaging address and stated value.",
+    "sections": [
+      "fleet-checklist#vehicle-schedule"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "Do trucks have to have dashcams?",
+    "answer": "No, they are optional.",
+    "sections": [
+      "fleet-checklist#dash-cameras"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "Which year's sales go on the cyber form?",
+    "answer": "The last full financial year.",
+    "sections": [
+      "cyber-application-tips#revenue-figures"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "What proof do I need that a factory's sprinklers work?",
+    "answer": "The latest sprinkler test certificate.",
+    "sections": [
+      "property-manual-2022#sprinklers"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "What do we send clients near the coast before a hurricane?",
+    "answer": "The claims number and a short preparation list.",
+    "sections": [
+      "storm-protocol#client-outreach"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "Can an injured worker come back on easier tasks?",
+    "answer": "Yes, where the doctor allows it.",
+    "sections": [
+      "workers-comp-faq#return-to-work"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "A client missed a payment. What happens?",
+    "answer": "The carrier sends a cancellation notice and we call the same day.",
+    "sections": [
+      "billing-guide#late-payment"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "How do clients get money back when a policy is cancelled early?",
+    "answer": "By the original payment method.",
+    "sections": [
+      "billing-guide#refunds"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "Which emails do I have to keep?",
+    "answer": "Any that contain advice or instructions.",
+    "sections": [
+      "records-policy#email"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "Where do I put papers with personal information that I want to get rid of?",
+    "answer": "The locked bins on each floor.",
+    "sections": [
+      "records-policy#shredding"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "How do I mark boxes going to storage?",
+    "answer": "With the branch code.",
+    "sections": [
+      "records-guide-2021#offsite-boxes"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "When does a wrap up make sense for a construction job?",
+    "answer": "On projects over $25 million.",
+    "sections": [
+      "construction-guide#wrap-up-programs"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "Does a contractor have to list every hammer and drill?",
+    "answer": "No, only tools worth over $2,500.",
+    "sections": [
+      "contractor-checklist#tools-and-equipment"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "Who files the tax on a surplus lines policy and when?",
+    "answer": "File it by the state deadline and keep the receipt.",
+    "sections": [
+      "surplus-lines#tax-filing"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "What does the client sign when we use a surplus lines carrier?",
+    "answer": "A disclosure that the state guaranty fund does not apply.",
+    "sections": [
+      "surplus-lines#client-disclosure"
+    ],
+    "kind": "ordinary"
+  },
+  {
+    "question": "A client's basement flooded. Who should they hire first?",
+    "answer": "A drying contractor.",
+    "sections": [
+      "water-loss-faq#drying-out-the-building"
+    ],
+    "kind": "ordinary"
   }
 ]
