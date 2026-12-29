@@ -39,11 +39,16 @@ def score(questions: list[dict], answers: list[Section], truth: list[dict]) -> d
             result = "off_topic"
         rows.append({"question": q["question"], "kind": q["kind"], "used": section.id, "result": result})
     totals = Counter(r["result"] for r in rows)
+    by_kind = {}
+    for r in rows:
+        kind = by_kind.setdefault(r["kind"], {"questions": 0, "correct": 0})
+        kind["questions"] += 1
+        kind["correct"] += r["result"] == "correct"
     return {
         "questions": len(rows),
         "accuracy": totals["correct"] / len(rows) if rows else 0.0,
         "correct": totals["correct"], "contradicted": totals["contradicted"], "off_topic": totals["off_topic"],
-        "rows": rows,
+        "by_kind": by_kind, "rows": rows,
     }
 
 
@@ -70,6 +75,8 @@ def main() -> None:
             print(f"{r['result']:<13}{r['question']}  ->  {r['used']}")
     print(f"\n{result['correct']} of {result['questions']} correct ({result['accuracy']:.0%}), "
           f"{result['contradicted']} contradicted, {result['off_topic']} off topic")
+    for kind, k in result["by_kind"].items():
+        print(f"  {kind:<14}{k['correct']} of {k['questions']} ({k['correct'] / k['questions']:.0%})")
 
 
 if __name__ == "__main__":

@@ -34,3 +34,10 @@ def test_score_separates_the_kinds_of_mistake():
     result = score([question] * 4, used, truth)
     assert [r["result"] for r in result["rows"]] == ["correct", "contradicted", "off_topic", "off_topic"]
     assert result["accuracy"] == 0.25
+
+
+def test_score_by_kind():
+    questions = [{"question": "?", "kind": kind, "sections": ["a"]} for kind in ("ordinary", "ordinary", "agreement")]
+    used = [SimpleNamespace(id=i) for i in ("a", "b", "a")]
+    assert score(questions, used, [])["by_kind"] == {
+        "ordinary": {"questions": 2, "correct": 1}, "agreement": {"questions": 1, "correct": 1}}
