@@ -65,18 +65,28 @@ Matching finds every planted pair, so all remaining errors come from the judge. 
 
 ### Agent accuracy before and after
 
-| Search | Stage | Correct | Contradicted | Off topic | Accuracy |
-|---|---|---|---|---|---|
-| spaCy vectors | Before | 15 | 8 | 27 | 30% |
-| spaCy vectors | After | 18 | 1 | 31 | 36% |
-| TF-IDF | Before | 17 | 7 | 26 | 34% |
-| TF-IDF | After | 22 | 0 | 28 | 44% |
+The search was built using the 50 questions in `data/questions.json`. The 42 in `data/questions_holdout.json` were written before the new search and scored once, after it was finished. The fresh questions are the fairer test.
 
-These rows use the original search (`--search basic`). "Contradicted" means the agent used the version that disagrees with the right one. "Off topic" means it picked a section about something else.
+| Questions | Search | Stage | Correct | Contradicted | Off topic | Accuracy |
+|---|---|---|---|---|---|---|
+| Fresh 42 | Original | Before | 16 | 5 | 21 | 38% |
+| Fresh 42 | Original | After | 18 | 2 | 22 | 43% |
+| Fresh 42 | Combined | Before | 27 | 7 | 8 | 64% |
+| Fresh 42 | Combined | After | 33 | 2 | 7 | **79%** |
+| Original 50 | Original | Before | 15 | 8 | 27 | 30% |
+| Original 50 | Original | After | 18 | 1 | 31 | 36% |
+| Original 50 | Combined | Before | 24 | 11 | 15 | 48% |
+| Original 50 | Combined | After | 34 | 1 | 15 | 68% |
 
-The cleanup removed almost all contradicted answers: 8 to 1 with spaCy vectors, 7 to 0 with TF-IDF. Overall accuracy rose less, by 6 and 10 points, because some of those questions then landed on an off topic section. Most of the remaining errors come from the basic search, which this project does not try to fix.
+"Before" and "after" mean before and after the conflicts are resolved. "Contradicted" means the agent used the version that disagrees with the right one. "Off topic" means it picked a section about something else.
+
+- **Resolving conflicts helps.** With the combined search, contradicted answers fell from 7 to 2 on the fresh questions, and accuracy rose from 64% to 79%.
+- **Better search helps too.** After cleanup, the combined search scored 79% against 43% for the original.
+- **Search alone does not fix conflicts.** Before cleanup, the combined search gave more contradicted answers than the original (7 against 5), because it finds the right topic more often and then has two versions to choose from.
 
 The "after" rows only use the 10 real conflicts the rule based judge found. A simulated owner kept the newer version of each, and kept both versions for the 3 false alarms.
+
+To repeat the fresh test, run `python -m kcc.compare --questions data/questions_holdout.json`. Add `--search basic` for the original search.
 
 ## Limits
 
