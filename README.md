@@ -13,13 +13,14 @@ AI agents answer from a company's own documents, and those documents often disag
 3. **Judge.** Decide whether each pair agrees, contradicts or is unrelated.
 4. **Label.** A contradiction is `outdated` if the documents were updated more than 180 days apart, otherwise `conflict`. This is a date rule, not a model decision.
 5. **Review.** The document owner sees both versions side by side and picks the one to keep. Rejected versions are hidden from the agent.
-6. **Measure.** Score the findings against the planted answers, then score a basic Q&A agent before and after the cleanup.
+6. **Answer.** A simple Q&A agent combines keyword search (BM25) with embeddings and replies with the closest section.
+7. **Measure.** Score the findings against the planted answers, then score the agent before and after the cleanup.
 
 ## Sample data
 
 30 documents (79 sections) for a fictional insurance broker, with 13 planted contradictions: 8 outdated and 5 conflicts. Another 8 pairs state the same rule in different words, to catch tools that flag any difference in wording. The answers are in `data/ground_truth.json`.
 
-`data/questions.json` has 50 employee style questions with expected answers: 26 on the contradictions, 8 on rules that two documents agree on, and 16 ordinary ones.
+`data/questions.json` has 50 employee style questions with expected answers: 26 on the contradictions, 8 on rules that two documents agree on, and 16 ordinary ones. `data/questions_holdout.json` has 42 more that were kept aside to test the search fairly.
 
 ## Run it
 
@@ -90,15 +91,17 @@ To repeat the fresh test, run `python -m kcc.compare --questions data/questions_
 
 ## Limits
 
-- The sample is small and synthetic. TF-IDF does as well as embeddings here, which may not hold on real documents.
+- The sample is small and synthetic, and the questions were written for these documents. Expect lower scores on real ones.
+- TF-IDF matches sections as well as embeddings do here, which may not hold on real documents.
+- The fresh questions are somewhat easier than the original 50: the original search also scored higher on them.
 - Precision and recall count whether a contradiction was found. The outdated or conflict label follows from dates, so it is not scored separately.
 - The newer version is assumed to be the correct one, both in the test answers and by the simulated owner. Real owners may disagree.
 - The agent returns the closest section and does not write an answer, so accuracy means it found the right section.
-- With 50 questions, one question is worth 2 points. Small differences should not be read as meaningful.
+- With 42 to 50 questions, one question is worth about 2 points. Small differences should not be read as meaningful.
 - Only markdown files with a metadata block are supported.
 
 ## Next
 
-- Run the LLM judge and add its scores.
-- Try a stronger search model (`--embed minilm`) to cut off topic answers.
+- Run the LLM judge and add its scores. It may catch the 3 conflicts the rules miss.
+- Try sentence embeddings (`--embed minilm`) in the combined search.
 - Test on real documents with real owners.
