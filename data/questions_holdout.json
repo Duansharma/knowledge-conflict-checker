@@ -1,0 +1,106 @@
+[
+  {
+    "question": "A diner has two fryers. Should I quote it?",
+    "answer": "No. We no longer place restaurants that use deep fryers.",
+    "sections": [
+      "restaurant-appetite-2026#frying-equipment"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "A pub gets a third of its sales from alcohol. Will we take it?",
+    "answer": "No. The limit is 25 percent.",
+    "sections": [
+      "restaurant-appetite-2026#alcohol-share-of-receipts"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "What is our response time for voicemails?",
+    "answer": "Four business hours.",
+    "sections": [
+      "client-service-standards#returning-calls"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "Can I add an additional insured before I have the contract?",
+    "answer": "No. The signed contract must be on file first.",
+    "sections": [
+      "certificate-procedure#additional-insured-requests"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "What is the youngest driver we accept?",
+    "answer": "21.",
+    "sections": [
+      "commercial-auto-guide#driver-age"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "Does a $4 million warehouse need an independent appraisal?",
+    "answer": "No. Only above $5 million.",
+    "sections": [
+      "property-valuation#appraisals"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "How do I assign a state to a remote worker?",
+    "answer": "Use the state where they live and work.",
+    "sections": [
+      "workers-comp-guide#remote-employees"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "When can we destroy a former client's file?",
+    "answer": "Seven years after the last policy ends.",
+    "sections": [
+      "records-policy#client-files"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "By when must a loss be sent to the carrier?",
+    "answer": "Within three business days.",
+    "sections": [
+      "claims-quick-card#first-notice-of-loss"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "Can wet items be thrown out before the adjuster comes?",
+    "answer": "No. Keep them until the adjuster has visited.",
+    "sections": [
+      "claims-handbook#water-damage"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "How many days before expiry do we open a renewal?",
+    "answer": "120 days.",
+    "sections": [
+      "renewal-process#starting-a-renewal"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "Will we submit a cyber client who does not use multifactor login?",
+    "answer": "No.",
+    "sections": [
+      "cyber-guide#multifactor-authentication"
+    ],
+    "kind": "contradiction"
+  },
+  {
+    "question": "How close can a named storm be before we stop binding?",
+    "answer": "48 hours from landfall.",
+    "sections": [
+      "coastal-wind#named-storms"
+    ],
+    "kind": "contradiction"
+  }
+]

@@ -30,3 +30,14 @@ def test_sections_fit_the_planted_pairs():
 
     planted = {s for t in TRUTH for s in (t["a"], t["b"])}
     assert not planted & {s for q in QUESTIONS if q["kind"] == "ordinary" for s in q["sections"]}
+
+
+def test_holdout_questions_are_new_and_valid():
+    holdout = json.load(open("data/questions_holdout.json"))
+    questions = {q["question"] for q in holdout}
+    assert len(questions) == len(holdout) == 13
+    assert not questions & {q["question"] for q in QUESTIONS}
+    assert {s for q in holdout for s in q["sections"]} <= SECTIONS.keys()
+    rejected = {min((t["a"], t["b"]), key=lambda s: SECTIONS[s].updated)
+                for t in TRUTH if t["label"] != "agree"}
+    assert not rejected & {s for q in holdout for s in q["sections"]}
