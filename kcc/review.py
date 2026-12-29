@@ -3,6 +3,7 @@ import argparse
 import getpass
 import json
 import secrets
+from datetime import datetime
 from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -56,9 +57,10 @@ def render_card(n: int, f: dict, decision: dict | None, token: str) -> str:
     newest_first = sorted((f["a"], f["b"]), key=lambda s: s["updated"], reverse=True)
     status = ""
     if decision:
+        day = datetime.fromisoformat(decision["decided_at"]).astimezone().date()  # saved in UTC, shown in local time
         kept = {s["id"]: s["title"] for s in newest_first}.get(decision["keep"], "both versions")
         status = (f"<p class='decided'>Keeping {escape(kept)}. Decided by {escape(decision['reviewer'])} "
-                  f"on {escape(decision['decided_at'][:10])}.</p>")
+                  f"on {day}.</p>")
     return (f"<form class='pair' id='pair-{n}' method='post' action='/decide'>"
             f"<input type='hidden' name='token' value='{escape(token)}'>"
             f"<input type='hidden' name='a' value='{escape(f['a']['id'])}'>"

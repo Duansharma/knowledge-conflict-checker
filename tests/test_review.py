@@ -1,6 +1,7 @@
 import json
 import re
 import threading
+import time
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -8,7 +9,7 @@ from urllib.request import Request, urlopen
 import pytest
 
 from kcc.decisions import load_decisions, pair_key
-from kcc.review import make_server
+from kcc.review import make_server, render_card
 
 
 def side(id, updated, text="Some rule."):
@@ -76,3 +77,16 @@ def test_bad_submissions_are_refused(url, tmp_path, changes, code):
 def test_other_host_names_are_refused(url):
     with pytest.raises(HTTPError, match="403"):
         urlopen(Request(url, headers={"Host": "evil.example"}))
+
+
+@pytest.mark.skipif(not hasattr(time, "tzset"), reason="needs time.tzset")
+def test_decision_date_is_shown_in_local_time(monkeypatch):
+    monkeypatch.setenv("TZ", "America/New_York")
+    time.tzset()
+    finding = {"label": "conflict", "reason": "", "a": side("x", "2026-01-01"), "b": side("y", "2026-01-02")}
+    decision = {"keep": "x", "reviewer": "Sam", "decided_at": "2026-12-29T03:45:00+00:00"}
+    try:
+        assert "on 2026-12-28." in render_card(1, finding, decision, "token")
+    finally:
+        monkeypatch.undo()
+        time.tzset()
