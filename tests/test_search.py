@@ -3,7 +3,7 @@ from datetime import date
 import pytest
 
 from kcc.ingest import Section
-from kcc.search import keyword_scores, stem, tokenize
+from kcc.search import keyword_scores, stem, tokenize, vector_scores
 
 
 def section(id, title, heading, text):
@@ -35,3 +35,11 @@ def test_keyword_search_finds_the_section(question, best):
 
 def test_no_shared_words_scores_zero():
     assert not keyword_scores(["Banana?"], SECTIONS).any()
+
+
+def test_vector_search_matches_meaning_and_uses_the_title():
+    sections = [section("roof", "Property Manual", "Age", "Inspect it after 20 years."),
+                section("car", "Automobile Guide", "Age", "Must be at least 21 years old.")]
+    question = "How old must a truck driver be?"  # shares no useful word with "Automobile Guide"
+    scores = vector_scores([question], sections)
+    assert scores.shape == (1, 2) and scores[0].argmax() == 1

@@ -6,6 +6,7 @@ from collections import Counter
 import numpy as np
 
 from .ingest import Section
+from .match import embed
 
 STOP_WORDS = set("""a about after an and any are as at be been before by can could did do does for from get had has
 have how i if in into is it its just me my need of on or our should so than that the their them then there they this
@@ -45,3 +46,9 @@ def keyword_scores(questions: list[str], sections: list[Section], k1: float = 1.
             count = np.array([d[word] for d in docs])
             row += math.log(1 + (len(docs) - n + 0.5) / (n + 0.5)) * count * (k1 + 1) / (count + norm)
     return scores
+
+
+def vector_scores(questions: list[str], sections: list[Section], backend: str = "spacy") -> np.ndarray:
+    """Cosine similarity between embeddings, so different words with close meanings can match."""
+    corpus = [searchable_text(s) for s in sections]
+    return embed(questions, backend, corpus) @ embed(corpus, backend).T
