@@ -7,6 +7,7 @@ from .answer import answer, score
 from .decisions import KEEP_BOTH, load_decisions, pair_key, usable_sections
 from .evaluate import PROBLEMS
 from .ingest import Section, load_sections
+from .search import SEARCHES
 
 
 def simulate_owner(pairs: list[tuple[str, str]], sections: list[Section], truth: list[dict]) -> dict[str, dict]:
@@ -30,6 +31,7 @@ def main() -> None:
     p.add_argument("--decisions", help="use saved review choices instead of the simulated owner")
     p.add_argument("--out", default="output/comparison.json")
     p.add_argument("--embed", choices=["spacy", "minilm", "tfidf"], default="spacy")
+    p.add_argument("--search", choices=list(SEARCHES), default="hybrid")
     args = p.parse_args()
     for path in filter(None, (args.findings, args.decisions)):
         if not Path(path).exists():
@@ -47,7 +49,7 @@ def main() -> None:
                             "If every conflict were found": simulate_owner(planted, sections, truth)}.items():
         usable = usable_sections(sections, decisions)
         results[name] = {"sections": len(usable), **score(
-            questions, answer([q["question"] for q in questions], usable, args.embed), truth)}
+            questions, answer([q["question"] for q in questions], usable, args.embed, args.search), truth)}
 
     print(f"{'':<30}{'Correct':>9}{'Contradicted':>14}{'Off topic':>11}{'Accuracy':>10}")
     for name, r in results.items():

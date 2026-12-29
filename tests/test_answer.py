@@ -5,17 +5,19 @@ import pytest
 
 from kcc.answer import answer, score
 from kcc.ingest import Section
+from kcc.search import SEARCHES
 
 
 def section(id, heading, text):
     return Section(id, id, id, "Drive", "Ops", date(2026, 1, 1), heading, text)
 
 
+@pytest.mark.parametrize("search", list(SEARCHES))
 @pytest.mark.parametrize("backend", ["tfidf", "spacy"])
-def test_agent_picks_the_closest_section(backend):
+def test_agent_picks_the_closest_section(backend, search):
     sections = [section("a", "Client files", "Keep client files for seven years."),
                 section("b", "Driver age", "Every driver must be at least 21 years old.")]
-    used = answer(["What is the minimum driver age?", "How long are files kept?"], sections, backend)
+    used = answer(["What is the minimum driver age?", "How long are files kept?"], sections, backend, search)
     assert [s.id for s in used] == ["b", "a"]
 
 

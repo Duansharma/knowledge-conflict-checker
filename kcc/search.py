@@ -6,7 +6,7 @@ from collections import Counter
 import numpy as np
 
 from .ingest import Section
-from .match import embed
+from .match import embed, section_text
 
 STOP_WORDS = set("""a about after an and any are as at be been before by can could did do does for from get had has
 have how i if in into is it its just me my need of on or our should so than that the their them then there they this
@@ -54,6 +54,12 @@ def vector_scores(questions: list[str], sections: list[Section], backend: str = 
     return embed(questions, backend, corpus) @ embed(corpus, backend).T
 
 
+def basic_scores(questions: list[str], sections: list[Section], backend: str = "spacy") -> np.ndarray:
+    """The original search: embeddings of the heading and text, without the title."""
+    corpus = [section_text(s) for s in sections]
+    return embed(questions, backend, corpus) @ embed(corpus, backend).T
+
+
 def combine(*score_tables: np.ndarray) -> np.ndarray:
     """Average several searches, scaling each row so its best section scores 1."""
     return sum(t / np.maximum(t.max(axis=1, keepdims=True), 1e-9) for t in score_tables) / len(score_tables)
@@ -62,3 +68,11 @@ def combine(*score_tables: np.ndarray) -> np.ndarray:
 def hybrid_scores(questions: list[str], sections: list[Section], backend: str = "spacy") -> np.ndarray:
     """Keyword and vector search with equal weight."""
     return combine(keyword_scores(questions, sections), vector_scores(questions, sections, backend))
+
+
+SEARCHES = {
+    "hybrid": hybrid_scores,
+    "keyword": lambda questions, sections, backend: keyword_scores(questions, sections),
+    "vector": vector_scores,
+    "basic": basic_scores,
+}

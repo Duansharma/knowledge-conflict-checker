@@ -12,13 +12,13 @@ import numpy as np
 
 from .evaluate import PROBLEMS
 from .ingest import Section, load_sections
-from .match import embed, section_text
+from .search import SEARCHES
 
 
-def answer(questions: list[str], sections: list[Section], backend: str = "spacy") -> list[Section]:
+def answer(questions: list[str], sections: list[Section], backend: str = "spacy",
+           search: str = "hybrid") -> list[Section]:
     """Return the closest section for each question."""
-    corpus = [section_text(s) for s in sections]
-    scores = embed(questions, backend, corpus) @ embed(corpus, backend).T
+    scores = SEARCHES[search](questions, sections, backend)
     return [sections[i] for i in np.argmax(scores, axis=1)]
 
 
@@ -59,17 +59,18 @@ def main() -> None:
     p.add_argument("--questions", default="data/questions.json")
     p.add_argument("--truth", default="data/ground_truth.json")
     p.add_argument("--embed", choices=["spacy", "minilm", "tfidf"], default="spacy")
+    p.add_argument("--search", choices=list(SEARCHES), default="hybrid")
     args = p.parse_args()
 
     sections = load_sections(args.docs)
     if args.question:
-        s = answer([args.question], sections, args.embed)[0]
+        s = answer([args.question], sections, args.embed, args.search)[0]
         print(f"{s.text}\n\nFrom: {s.doc_title}, {s.heading} ({s.source}, updated {s.updated})")
         return
 
     questions = json.loads(Path(args.questions).read_text("utf-8"))
     truth = json.loads(Path(args.truth).read_text("utf-8"))
-    result = score(questions, answer([q["question"] for q in questions], sections, args.embed), truth)
+    result = score(questions, answer([q["question"] for q in questions], sections, args.embed, args.search), truth)
     for r in result["rows"]:
         if r["result"] != "correct":
             print(f"{r['result']:<13}{r['question']}  ->  {r['used']}")

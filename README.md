@@ -70,7 +70,7 @@ Matching finds every planted pair, so all remaining errors come from the judge. 
 | TF-IDF | Before | 17 | 7 | 26 | 34% |
 | TF-IDF | After | 22 | 0 | 28 | 44% |
 
-"Contradicted" means the agent used the version that disagrees with the right one. "Off topic" means it picked a section about something else.
+These rows use the original search (`--search basic`). "Contradicted" means the agent used the version that disagrees with the right one. "Off topic" means it picked a section about something else.
 
 The cleanup removed almost all contradicted answers: 8 to 1 with spaCy vectors, 7 to 0 with TF-IDF. Overall accuracy rose less, by 6 and 10 points, because some of those questions then landed on an off topic section. Most of the remaining errors come from the basic search, which this project does not try to fix.
 
