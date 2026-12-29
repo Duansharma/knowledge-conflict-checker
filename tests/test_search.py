@@ -1,9 +1,10 @@
 from datetime import date
 
+import numpy as np
 import pytest
 
 from kcc.ingest import Section
-from kcc.search import keyword_scores, stem, tokenize, vector_scores
+from kcc.search import combine, hybrid_scores, keyword_scores, stem, tokenize, vector_scores
 
 
 def section(id, title, heading, text):
@@ -43,3 +44,16 @@ def test_vector_search_matches_meaning_and_uses_the_title():
     question = "How old must a truck driver be?"  # shares no useful word with "Automobile Guide"
     scores = vector_scores([question], sections)
     assert scores.shape == (1, 2) and scores[0].argmax() == 1
+
+
+def test_combine_gives_each_search_an_equal_say():
+    keywords, vectors = np.array([[10.0, 8.0, 0.0]]), np.array([[0.1, 0.5, 0.2]])
+    assert combine(keywords, vectors)[0] == pytest.approx([0.6, 0.9, 0.2])
+
+
+def test_combine_ignores_a_search_that_found_nothing():
+    assert combine(np.zeros((1, 2)), np.array([[0.1, 0.4]]))[0].argmax() == 1
+
+
+def test_hybrid_search_finds_the_section():
+    assert hybrid_scores(["How long do we keep a file?"], SECTIONS)[0].argmax() == 0

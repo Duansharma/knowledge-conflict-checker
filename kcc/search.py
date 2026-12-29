@@ -52,3 +52,13 @@ def vector_scores(questions: list[str], sections: list[Section], backend: str = 
     """Cosine similarity between embeddings, so different words with close meanings can match."""
     corpus = [searchable_text(s) for s in sections]
     return embed(questions, backend, corpus) @ embed(corpus, backend).T
+
+
+def combine(*score_tables: np.ndarray) -> np.ndarray:
+    """Average several searches, scaling each row so its best section scores 1."""
+    return sum(t / np.maximum(t.max(axis=1, keepdims=True), 1e-9) for t in score_tables) / len(score_tables)
+
+
+def hybrid_scores(questions: list[str], sections: list[Section], backend: str = "spacy") -> np.ndarray:
+    """Keyword and vector search with equal weight."""
+    return combine(keyword_scores(questions, sections), vector_scores(questions, sections, backend))
